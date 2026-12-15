@@ -149,20 +149,19 @@ def display_screens(title, lines):
 
 
 def main():
-    if len(sys.argv) >= 3:
+    if len(sys.argv) > 1:
         try:
             width = int(sys.argv[-1])
+            text = " ".join(sys.argv[1:-1])
         except ValueError:
-            print("Please provide the line width as a whole number.")
-            return
-
-        text = " ".join(sys.argv[1:-1])
+            width = LINE_WIDTH
+            text = " ".join(sys.argv[1:])
     else:
         width = LINE_WIDTH
         text = (
-            "This is an example of dialogue that will be divided "
-            "into subtitle lines using dynamic programming."
-        )
+    "This is an example of dialogue that will be divided "
+    "into subtitle lines using dynamic programming."
+)
 
     if width <= 0:
         print("Line width must be greater than zero.")
