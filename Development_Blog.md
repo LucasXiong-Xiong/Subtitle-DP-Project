@@ -14,6 +14,7 @@ The implementation will be compared against a greedy line-breaking approach.
 
 The program will consider spacing, punctuation, and line readability.
 
+
 Date: December 15, 2026
 
 Implement the greedy and bottom-up dynamic programming approaches.
@@ -73,3 +74,5 @@ Overlong word: The program successfully handled a word exceeding the maximum wid
 
 
 The greedy algorithm prioritizes filling each line, while the dynamic programming algorithm evaluates possible line arrangements using a penalty function. The testing demonstrated that both approaches can produce valid results while making different formatting decisions.
+
+
