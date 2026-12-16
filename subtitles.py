@@ -1,17 +1,10 @@
-"""
-Subtitle Line Breaking Using Dynamic Programming
-
-The program compares:
-1. A greedy approach, which puts as many words as possible on each line.
-2. A bottom-up dynamic programming approach, which evaluates possible
-   line breaks and chooses the arrangement with the lowest total penalty.
-"""
-
 import sys
 
+# Default subtitle formatting settings
 LINE_WIDTH = 42
 MAX_LINES_PER_SCREEN = 2
 
+# Penalty values used by the Dynamic Programming algorithm
 PUNCT_BONUS = 25
 ONE_WORD_PENALTY = 150
 OVERFLOW_PENALTY = 500
@@ -19,21 +12,24 @@ OVERFLOW_PENALTY = 500
 PUNCTUATION = ".,;:!?"
 
 
+# Calculates the penalty for placing a group of words on one line.
 def line_penalty(words, start, end, length, width, is_last_line):
-    """Calculate the formatting penalty for one subtitle line."""
 
     if length > width:
         return OVERFLOW_PENALTY
 
     penalty = 0
 
+    # Penalize unused space on lines other than the last line.
     if not is_last_line:
         slack = width - length
         penalty += slack ** 2
 
+    # Give a bonus to lines ending with punctuation.
     if words[end - 1][-1] in PUNCTUATION:
         penalty = max(0, penalty - PUNCT_BONUS)
 
+    # Discourage subtitle lines containing only one word.
     if end - start == 1:
         penalty += ONE_WORD_PENALTY
 
@@ -41,8 +37,8 @@ def line_penalty(words, start, end, length, width, is_last_line):
 
 
 
+# Greedy approach: fills each line until the next word will not fit.
 def greedy_lines(words, width):
-    """Create lines by adding words until the next word will not fit."""
 
     lines = []
     current_line = []
@@ -66,8 +62,9 @@ def greedy_lines(words, width):
 
 
 
+# Dynamic Programming approach: finds the line arrangement
+# with the lowest total penalty.
 def break_lines(words, width):
-    """Find the lowest-penalty way to divide words into subtitle lines."""
 
     if width <= 0:
         raise ValueError("Line width must be greater than zero.")
@@ -77,12 +74,14 @@ def break_lines(words, width):
     if n == 0:
         return []
 
+    # Store minimum penalties and the best ending position for each line.
     best = [float("inf")] * (n + 1)
-
     choice = [None] * n
 
+    # Base case: no remaining words have zero additional penalty.
     best[n] = 0
 
+    # Work backward, testing possible ending positions for each line.
     for i in range(n - 1, -1, -1):
         line_length = 0
 
@@ -97,6 +96,8 @@ def break_lines(words, width):
             if line_length > width and j > i + 1:
                 break
 
+            # Combine the current line penalty with the best
+            # result for the remaining words.
             penalty = line_penalty(
                 words,
                 i,
@@ -108,10 +109,12 @@ def break_lines(words, width):
 
             total_penalty = penalty + best[j]
 
+            # Save the arrangement if it produces a lower penalty.
             if total_penalty < best[i]:
                 best[i] = total_penalty
                 choice[i] = j
 
+    # Reconstruct the optimal lines using the saved choices.
     lines = []
     i = 0
 
@@ -124,8 +127,8 @@ def break_lines(words, width):
 
 
 
+# Groups completed subtitle lines into screens of up to two lines.
 def group_into_screens(lines):
-    """Group subtitle lines into screens with a maximum number of lines."""
 
     screens = []
 
@@ -136,6 +139,7 @@ def group_into_screens(lines):
 
 
 
+# Prints the formatted subtitle screens.
 def display_screens(title, lines):
     print("\n" + title)
 
@@ -148,6 +152,7 @@ def display_screens(title, lines):
             print(f"  {line}")
 
 
+# Handles input, runs both algorithms, and displays their results.
 def main():
     if len(sys.argv) > 1:
         try:
@@ -159,9 +164,9 @@ def main():
     else:
         width = LINE_WIDTH
         text = (
-    "This is an example of dialogue that will be divided "
-    "into subtitle lines using dynamic programming."
-)
+            "This is an example of dialogue that will be divided "
+            "into subtitle lines using dynamic programming."
+        )
 
     if width <= 0:
         print("Line width must be greater than zero.")
