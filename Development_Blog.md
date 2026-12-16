@@ -75,4 +75,6 @@ Overlong word: The program successfully handled a word exceeding the maximum wid
 
 The greedy algorithm prioritizes filling each line, while the dynamic programming algorithm evaluates possible line arrangements using a penalty function. The testing demonstrated that both approaches can produce valid results while making different formatting decisions.
 
+GitHub link for Commit history: https://github.com/LucasXiong-Xiong/Subtitle-DP-Project
+
 
